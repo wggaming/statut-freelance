@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci pour ton achat</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="./">Combien je <span>garde</span></a></header>
+  <section class="card" style="margin-top:16px">
+    <div id="done" hidden>
+      <h1 style="font-size:28px">C'est débloqué, merci !</h1>
+      <p class="lead">Ton optimisation salaire / dividendes et ta retraite sont disponibles sur cet appareil.</p>
+      <a class="btn" href="./#offre">Voir mon optimisation</a>
+    </div>
+    <div id="wait">
+      <h1 style="font-size:28px">Merci pour ton achat</h1>
+      <p class="lead">Si la page ne se débloque pas toute seule, écris-moi à <a class="js-mail" href="#">l'adresse de contact</a> avec la référence de ton paiement Mollie : je t'active l'accès dans la journée.</p>
+      <a class="btn" href="./">Retour au simulateur</a>
+    </div>
+  </section>
+</div>
+<script src="reglages.js"></script>
+<script src="stats.js"></script>
+<script>
+(function () {
+  var m = location.search.match(/[?&]t=([^&]+)/);
+  if (!m || !window.crypto || !crypto.subtle) { try { if (window.track) track('fl-merci-sans-jeton'); } catch (e) {} return; }
+  var t = decodeURIComponent(m[1]), enc = new TextEncoder();
+  crypto.subtle.importKey('raw', enc.encode(t), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+    return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('merci-v1:freelance'), iterations: 100000 }, k, 64);
+  }).then(function (b) {
+    var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    if (h !== '4615933de10c51f9') return;
+    try { localStorage.setItem('fl-unlock', 'true'); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+    document.getElementById('wait').hidden = true;
+    document.getElementById('done').hidden = false;
+    try { if (window.track) track('fl-merci-debloque'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

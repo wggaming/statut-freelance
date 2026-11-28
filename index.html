@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro, portage, SASU ou EURL : combien je garde vraiment ? Simulateur freelance 2026</title>
+<meta name="description" content="Simulateur freelance 2026 gratuit : ton net en poche en micro-entreprise, portage salarial, SASU et EURL, après cotisations et impôt du foyer, et le salaire brut de CDI équivalent. 1 minute, sans inscription.">
+<link rel="canonical" href="https://freelance.wagramconseil.fr/">
+<meta property="og:title" content="Freelance : micro, portage, SASU ou EURL, combien je garde vraiment ?">
+<meta property="og:description" content="Le net en poche des 4 statuts et le salaire de CDI équivalent, en 1 minute. Calcul neutre, barème 2026.">
+<meta property="og:url" content="https://freelance.wagramconseil.fr/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quel statut rapporte le plus à un consultant freelance ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du chiffre d'affaires, des frais et du foyer fiscal. Sous le plafond de 83 600 €, la micro-entreprise est souvent la plus simple ; au-delà, la SASU ou l'EURL à l'IS laissent en général plus de net, le portage offrant en échange le chômage et la retraite d'un salarié. Le simulateur calcule les quatre pour ta situation."}},
+{"@type":"Question","name":"Quel salaire de CDI correspond à mon TJM ?","acceptedAnswer":{"@type":"Answer","text":"Le simulateur calcule, pour chaque statut, le salaire brut annuel de cadre qui laisserait le même revenu net après impôt dans ta poche."}},
+{"@type":"Question","name":"Le simulateur est-il lié à une société de portage ou à un comptable ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il est édité par WG Conseil et ne recommande aucun prestataire. Toutes les hypothèses sont affichées avec leur source."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="./">Combien je <span>garde</span></a><a class="link" href="#offre">Optimisation</a></header>
+
+  <section class="hero">
+    <h1>Micro, portage, SASU ou EURL : combien tu gardes <em>vraiment</em> ?</h1>
+    <p class="lead">Ton TJM, tes jours, ton foyer. En une minute, le net dans ta poche après cotisations et impôt pour les quatre statuts, et le salaire de CDI qui te rapporterait autant.</p>
+    <ul class="proof"><li>Barème de l'impôt 2026</li><li>Impôt calculé sur tout le foyer</li><li>Aucun lien avec une société de portage ou un comptable</li></ul>
+  </section>
+
+  <form class="card" id="form" autocomplete="off" onsubmit="return false">
+    <div class="row">
+      <div><label for="tjm">Taux journalier HT</label><div class="unit"><input id="tjm" type="number" inputmode="numeric" value="550" min="0"><span>€</span></div></div>
+      <div><label for="jours">Jours facturés par an<small>souvent 180 à 220</small></label><input id="jours" type="number" inputmode="numeric" value="200" min="0" max="260"></div>
+    </div>
+    <div class="row">
+      <div><label for="frais">Frais pro par an<small>matériel, déplacements…</small></label><div class="unit"><input id="frais" type="number" inputmode="numeric" value="3000" min="0"><span>€</span></div></div>
+      <div><label for="enfants">Enfants à charge</label><input id="enfants" type="number" inputmode="numeric" value="0" min="0" max="10"></div>
+    </div>
+    <fieldset class="seg"><legend>Ta situation</legend>
+      <label><input type="radio" name="sit" value="seul" checked> Seul(e)</label>
+      <label><input type="radio" name="sit" value="couple"> Marié(e) ou pacsé(e)</label>
+    </fieldset>
+    <div id="conjBox" hidden><label for="conjoint">Salaire net imposable annuel de ton conjoint<small>0 s'il ou elle n'a pas de revenu</small></label><div class="unit"><input id="conjoint" type="number" inputmode="numeric" value="0" min="0"><span>€</span></div></div>
+  </form>
+
+  <section id="resultats" aria-live="polite">
+    <p class="ca">Chiffre d'affaires <b id="ca"></b> · <span id="parts"></span></p>
+    <div id="cards"></div>
+    <p class="warn" id="alert"></p>
+  </section>
+
+  <section class="card offre" id="offre">
+    <p class="kicker">Optimisation SASU et EURL</p>
+    <h2 id="teaserTitre">Le bon mix salaire et dividendes peut changer ton net</h2>
+    <p id="teaserTxt" class="lead2"></p>
+    <ul class="ben">
+      <li><b>Ton mix optimal</b> salaire / dividendes en SASU et en EURL, au montant près</li>
+      <li><b>Ta retraite</b> : trimestres validés et points Agirc-Arrco selon le mix choisi</li>
+      <li><b>Un curseur</b> pour arbitrer toi-même entre net immédiat et droits retraite</li>
+      <li><b>Le détail ligne à ligne</b> des quatre statuts : cotisations, IS, flat tax, impôt du foyer</li>
+      <li><b>Une version imprimable</b> à montrer à ton comptable ou à ta banque</li>
+    </ul>
+    <div id="locked">
+      <label class="cgv"><input type="checkbox" id="cgv"> J'accepte les <a href="legal.html#cgv">CGV</a> et je demande l'accès immédiat, en renonçant à mon droit de rétractation.</label>
+      <a class="btn" id="buy" href="#" rel="noopener">Débloquer mon optimisation · <span class="js-price">9,90 €</span></a>
+      <p class="small">Paiement unique et sécurisé par Mollie, sans abonnement, accès immédiat sur cet appareil.</p>
+    </div>
+    <div id="unlocked" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Ce que le net ne dit pas</h2>
+    <table class="cmp">
+      <tr><th></th><th>Micro</th><th>Portage</th><th>SASU</th><th>EURL</th></tr>
+      <tr><td>Chômage</td><td>Non</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+      <tr><td>Retraite</td><td>Faible</td><td>Salarié</td><td>Selon salaire</td><td>Selon rémunération</td></tr>
+      <tr><td>Gestion</td><td>Minimale</td><td>Déléguée</td><td>Comptable</td><td>Comptable</td></tr>
+      <tr><td>Plafond de CA</td><td>83 600 €</td><td>Aucun</td><td>Aucun</td><td>Aucun</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Hypothèses et sources</h2>
+    <p class="small">Calcul indicatif pour une activité de conseil, sans autre revenu que celui du conjoint. Les valeurs marquées « hypothèse » sont des moyennes ou des taux non encore confirmés sur une source officielle.</p>
+    <table class="hyp" id="hyp"></table>
+  </section>
+
+  <section class="card faq">
+    <h2>Questions fréquentes</h2>
+    <h3>Quel statut rapporte le plus ?</h3><p>Ça dépend de ton chiffre d'affaires, de tes frais et de ton foyer fiscal. Sous 83 600 €, la micro-entreprise est souvent la plus simple. Au-delà, la SASU ou l'EURL laissent en général plus de net ; le portage offre en échange le chômage et la retraite d'un salarié.</p>
+    <h3>Pourquoi demander le salaire du conjoint ?</h3><p>L'impôt se calcule sur le foyer : le même chiffre d'affaires ne coûte pas le même impôt selon les revenus de ton conjoint et tes enfants. Le simulateur ne compte que l'impôt supplémentaire dû à ton activité.</p>
+    <h3>Qui édite ce simulateur ?</h3><p>WG Conseil, société de conseil. Aucun lien avec une société de portage, un expert-comptable ou une banque.</p>
+  </section>
+
+  <footer>WG Conseil · <a class="js-mail" href="#">Contact</a> · <a href="legal.html">Mentions légales, CGV, confidentialité</a></footer>
+</div>
+<script src="reglages.js"></script>
+<script src="js/calcul.js"></script>
+<script src="js/page.js"></script>
+<script src="stats.js"></script>
+</body>
+</html>
