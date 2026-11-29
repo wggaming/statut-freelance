@@ -17,7 +17,7 @@ Simulateur freelance : net en poche en micro-entreprise, portage salarial, SASU 
 
 ## Suivi (GoatCounter, sans cookie, chemins préfixés `/freelance`)
 
-Événements : `fl-saisie`, `fl-situation-seul` / `-couple`, `fl-resultat-vu`, `fl-offre-vue`, `fl-achat-sans-cgv`, `fl-clic-achat`, `fl-merci-debloque`, `fl-merci-sans-jeton`, `fl-mix-curseur`, `fl-imprimer`.
+Événements : `fl-saisie`, `fl-clic-exemple` (bouton « Mettre mes chiffres » du bandeau exemple), `fl-situation-seul` / `-couple`, `fl-resultat-vu`, `fl-offre-vue`, `fl-achat-sans-cgv`, `fl-clic-achat`, `fl-merci-debloque`, `fl-merci-sans-jeton`, `fl-mix-curseur`, `fl-imprimer`.
 Tunnel à suivre : visites → saisie → résultat vu → offre vue → clic achat → débloqué.
 
 ## Tests

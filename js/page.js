@@ -92,8 +92,11 @@
     '<tr><td>Barème de l\'impôt sur le revenu<small>' + HYP.bareme.src + '</small></td><td>0 / 11 / 30 / 41 / 45 %</td><td>' + (HYP.bareme.verifie ? '<span class="ok">vérifié</span>' : '<span class="hy">hypothèse</span>') + '</td></tr>';
 
   /* ---------- Événements ---------- */
-  ['tjm', 'jours', 'frais', 'enfants', 'conjoint'].forEach(function (id) { $(id).addEventListener('input', function () { once('fl-saisie'); rendre(); }); });
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=sit]'), function (r) { r.addEventListener('change', function () { once('fl-saisie'); once('fl-situation-' + r.value); rendre(); }); });
+  /* Bandeau « exemple » : tant que le visiteur n'a rien saisi, on dit que le résultat est un exemple (test du 29/11 : 0 saisie sur 9 résultats vus). */
+  function saisi() { once('fl-saisie'); var x = $('exemple'); if (x && !x.classList.contains('mine')) { x.classList.add('mine'); $('exTxt').textContent = 'Calcul avec tes chiffres.'; } }
+  $('exBtn').addEventListener('click', function () { once('fl-clic-exemple'); var t = $('tjm'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('focus-me'); t.focus(); t.select(); setTimeout(function () { t.classList.remove('focus-me'); }, 2500); });
+  ['tjm', 'jours', 'frais', 'enfants', 'conjoint'].forEach(function (id) { $(id).addEventListener('input', function () { saisi(); rendre(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=sit]'), function (r) { r.addEventListener('change', function () { saisi(); once('fl-situation-' + r.value); rendre(); }); });
   if ('IntersectionObserver' in window) {
     var seen = function (el, ev) { new IntersectionObserver(function (es, o) { es.forEach(function (x) { if (x.isIntersecting) { once(ev); o.disconnect(); } }); }, { threshold: 0.4 }).observe(el); };
     seen($('cards'), 'fl-resultat-vu'); seen($('offre'), 'fl-offre-vue');
