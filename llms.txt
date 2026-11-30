@@ -1,0 +1,9 @@
+# Simulateur freelance : micro, portage, SASU ou EURL
+
+> Simulateur français gratuit (barème de l'impôt 2026) qui compare, à partir du taux journalier (TJM), des jours facturés, des frais et de la situation du foyer (conjoint, enfants), le net réellement gardé en micro-entreprise, en portage salarial, en SASU et en EURL, après cotisations et impôt sur le revenu du foyer, ainsi que le salaire brut de CDI équivalent. 1 minute, sans inscription, aucun lien avec une société de portage ou un cabinet comptable. Option payante de 9,90 € (paiement unique) : le mix optimal salaire / dividendes en SASU et en EURL. Édité par WG Conseil (France).
+
+## Pages
+- [Micro, portage, SASU ou EURL : combien je garde vraiment ? Simulateur freelance 2026](https://freelance.wagramconseil.fr/): Simulateur freelance 2026 gratuit : ton net en poche en micro-entreprise, portage salarial, SASU et EURL, après cotisations et impôt du foyer, et le salaire brut de CDI équivalent. 1 minute, sans inscription.
+
+## Optional
+- [Informations légales](https://freelance.wagramconseil.fr/legal.html)
