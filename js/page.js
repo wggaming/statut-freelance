@@ -108,5 +108,11 @@
     setTimeout(function () { location.href = PAYMENT_URL; }, 150);
   });
   $('cgv').addEventListener('change', function () { $('cgv').parentNode.classList.remove('need'); });
+  /* Pré-remplissage depuis un lien (ex. tableau TJM : ?tjm=500&jours=200). */
+  try {
+    var q = new URLSearchParams(location.search), pre = false;
+    ['tjm', 'jours', 'frais'].forEach(function (id) { var v = +q.get(id); if (v > 0 && v < 100000) { $(id).value = Math.round(v); pre = true; } });
+    if (pre) { once('fl-prerempli'); var x = $('exemple'); x.classList.add('mine'); $('exTxt').textContent = 'Calcul pour ' + $('tjm').value + ' € par jour et ' + $('jours').value + ' jours. Change tes chiffres ci-dessus.'; }
+  } catch (e) {}
   rendre();
 })();
