@@ -1,7 +1,7 @@
 /* Fonctionnement de la page : lecture du formulaire, cartes de résultat, offre payante, suivi du parcours (sans cookie). */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  function eur(x) { return Math.round(x).toLocaleString('fr-FR') + ' €'; }
+  function eur(x) { return Math.round(x).toLocaleString('fr-FR') + '\u00a0€'; }
   function mois(x) { return eur(x / 12) + '/mois'; }
   var done = {};
   function once(ev) { if (done[ev]) return; done[ev] = 1; if (window.track) track(ev); }
@@ -49,7 +49,24 @@
       $('teaserTitre').textContent = 'Net immédiat ou retraite : trouve ton bon dosage';
       $('teaserTxt').textContent = 'Tout en dividendes maximise le net, mais ne valide aucun trimestre de retraite. On te montre combien coûte chaque trimestre et chaque point de retraite, pour choisir en connaissance de cause.';
     }
+    /* Accroche juste sous les cartes : le visiteur voit tout de suite ce que la partie payante ajoute. */
+    var tz = $('teaserLien');
+    if (tz) {
+      tz.hidden = unlocked();
+      $('teaserLienTxt').textContent = gain >= 300
+        ? 'Avec le bon mix salaire et dividendes : jusqu\'à ' + eur(gain) + ' de plus par an pour ta situation.'
+        : 'Combien de trimestres de retraite chaque statut te valide-t-il ? Le détail et ton mix optimal sont dans l\'optimisation.';
+    }
+    sauver(e);
     if (unlocked()) rendrePayant();
+  }
+  /* Les chiffres saisis sont gardés sur cet appareil : après le paiement, on retrouve son calcul. */
+  function sauver(e) { if (!$('exemple').classList.contains('mine')) return; try { localStorage.setItem('fl-chiffres', JSON.stringify(e)); } catch (x) {} }
+  function lienCalcul() {
+    var e = last.e, q = 'tjm=' + e.tjm + '&jours=' + e.jours + '&frais=' + e.frais;
+    if (e.enfants) q += '&enfants=' + e.enfants;
+    if (e.couple) q += '&sit=couple&conjoint=' + e.conjoint;
+    return 'https://freelance.wagramconseil.fr/?' + q;
   }
 
   /* ---------- Partie payante ---------- */
@@ -86,7 +103,7 @@
 
   /* ---------- Hypothèses affichées ---------- */
   var noms = { microTaux: 'Cotisations micro BNC', microPlafond: 'Plafond micro BNC', microAbatt: 'Abattement micro BNC', portageFrais: 'Frais de gestion du portage', portageNet: 'Salaire net / enveloppe (portage)', compta: 'Comptable et frais fixes', isReduit: 'IS taux réduit', isSeuil: 'Plafond du taux réduit d\'IS', isNormal: 'IS taux normal', pfu: 'Flat tax sur dividendes', sasuPat: 'Cotisations patronales (président SASU)', sasuSal: 'Cotisations salariales', tnsSurNet: 'Cotisations TNS / rémunération nette', eurlCapital: 'Capital de l\'EURL', cadreSal: 'Cotisations salariales cadre', qfPlafond: 'Plafond par demi-part', qfIsole: 'Plafond parent isolé (2 premières demi-parts)', smicH: 'SMIC horaire brut', pass: 'Plafond de la Sécurité sociale', arrcoPrix: 'Prix d\'achat du point Agirc-Arrco' };
-  function fmt(k, v) { if (k === 'bareme') return ''; if (v < 1) return (Math.round(v * 1000) / 10).toString().replace('.', ',') + ' %'; return v.toLocaleString('fr-FR') + (k === 'eurlCapital' || k === 'compta' || k === 'microPlafond' || k === 'isSeuil' || k === 'qfPlafond' || k === 'qfIsole' || k === 'pass' ? ' €' : (k === 'smicH' || k === 'arrcoPrix' ? ' €' : '')); }
+  function fmt(k, v) { if (k === 'bareme') return ''; if (v < 1) return (Math.round(v * 1000) / 10).toString().replace('.', ',') + ' %'; return v.toLocaleString('fr-FR') + (k === 'eurlCapital' || k === 'compta' || k === 'microPlafond' || k === 'isSeuil' || k === 'qfPlafond' || k === 'qfIsole' || k === 'pass' ? '\u00a0€' : (k === 'smicH' || k === 'arrcoPrix' ? '\u00a0€' : '')); }
   $('hyp').innerHTML = '<tr><th>Paramètre ' + HYP.annee + '</th><th>Valeur</th><th>Statut</th></tr>' +
     Object.keys(noms).map(function (k) { var h = HYP[k]; return '<tr><td>' + noms[k] + '<small>' + h.src + '</small></td><td>' + fmt(k, h.v) + '</td><td>' + (h.verifie ? '<span class="ok">vérifié</span>' : '<span class="hy">hypothèse</span>') + '</td></tr>'; }).join('') +
     '<tr><td>Barème de l\'impôt sur le revenu<small>' + HYP.bareme.src + '</small></td><td>0 / 11 / 30 / 41 / 45 %</td><td>' + (HYP.bareme.verifie ? '<span class="ok">vérifié</span>' : '<span class="hy">hypothèse</span>') + '</td></tr>';
@@ -109,10 +126,31 @@
   });
   $('cgv').addEventListener('change', function () { $('cgv').parentNode.classList.remove('need'); });
   /* Pré-remplissage depuis un lien (ex. tableau TJM : ?tjm=500&jours=200). */
+  function remplir(src) {
+    var ok = false;
+    ['tjm', 'jours', 'frais', 'enfants', 'conjoint'].forEach(function (id) { var v = +src[id]; if (src[id] !== undefined && src[id] !== null && src[id] !== '' && v >= 0 && v < 100000) { $(id).value = Math.round(v); if (id !== 'enfants' && id !== 'conjoint') ok = true; } });
+    if (src.couple === true || src.sit === 'couple') { var c = document.querySelector('input[name=sit][value=couple]'); if (c) c.checked = true; }
+    return ok;
+  }
   try {
-    var q = new URLSearchParams(location.search), pre = false;
-    ['tjm', 'jours', 'frais'].forEach(function (id) { var v = +q.get(id); if (v > 0 && v < 100000) { $(id).value = Math.round(v); pre = true; } });
-    if (pre) { once('fl-prerempli'); var x = $('exemple'); x.classList.add('mine'); $('exTxt').textContent = 'Calcul pour ' + $('tjm').value + ' € par jour et ' + $('jours').value + ' jours. Change tes chiffres ci-dessus.'; }
+    var q = new URLSearchParams(location.search), o = {};
+    ['tjm', 'jours', 'frais', 'enfants', 'conjoint', 'sit'].forEach(function (k) { if (q.get(k) !== null) o[k] = q.get(k); });
+    var x = $('exemple');
+    if (remplir(o)) { once('fl-prerempli'); x.classList.add('mine'); $('exTxt').textContent = 'Calcul pour ' + $('tjm').value + ' € par jour et ' + $('jours').value + ' jours. Change tes chiffres ci-dessus.'; }
+    else {
+      var m = JSON.parse(localStorage.getItem('fl-chiffres') || 'null');
+      if (m && remplir(m)) { once('fl-chiffres-repris'); x.classList.add('mine'); $('exTxt').textContent = 'Ton dernier calcul, repris sur cet appareil. Change tes chiffres ci-dessus.'; }
+    }
   } catch (e) {}
+  /* Partage du calcul : lien qui rouvre le simulateur avec les mêmes chiffres. */
+  $('share').addEventListener('click', function () {
+    var url = lienCalcul(), txt = 'Freelance : combien je garde en micro, portage, SASU ou EURL ?';
+    if (navigator.share) { once('fl-partage'); navigator.share({ title: 'Combien je garde', text: txt, url: url }).catch(function () {}); return; }
+    var fin = function () { once('fl-partage-copie'); $('shareMsg').textContent = 'Lien copié : colle-le où tu veux.'; };
+    var montrer = function () { once('fl-partage-lien'); $('shareMsg').textContent = url; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(fin, montrer);
+    else montrer();
+  });
+  $('teaserGo').addEventListener('click', function () { once('fl-clic-teaser'); });
   rendre();
 })();
